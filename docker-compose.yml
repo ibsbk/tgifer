@@ -1,0 +1,9 @@
+services:
+  bot:
+    build: .
+    image: tgifer:local
+    restart: unless-stopped
+    # Подставляет переменные из файла `.env` в каталоге проекта (стандарт Compose).
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN:?missing — add BOT_TOKEN to .env or export it}
+      MAX_GIF_DURATION_SEC: ${MAX_GIF_DURATION_SEC:-120}
